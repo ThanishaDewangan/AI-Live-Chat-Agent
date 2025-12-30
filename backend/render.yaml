@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: spur-chat-backend
+    env: node
+    buildCommand: npm install && npm run build && npm run migrate
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_PATH
+        value: /opt/render/project/src/chat.db
+
